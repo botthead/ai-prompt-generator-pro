@@ -1,0 +1,68 @@
+:root {
+  --cp-color-primary: #0d6efd; /* Bootstrap primary for harmony */
+  --cp-color-secondary: #6c757d;
+  --cp-color-accent: #7c4dff;
+  --cp-color-success: #198754;
+  --cp-color-danger: #dc3545;
+  --cp-radius-md: 10px;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#appHeader .navbar-brand {
+  font-weight: 600;
+}
+
+#landingPage .card .card-title {
+  font-weight: 600;
+}
+
+.prose {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  line-height: 1.6;
+}
+
+.prose pre, .prose code {
+  font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  font-size: 0.9rem;
+}
+
+#aiToolkitMenu {
+  border-radius: var(--cp-radius-md);
+}
+
+#aiToolkitMenu .list-group-item {
+  cursor: pointer;
+}
+
+/* Tabs visual alignment */
+#plannerTabs .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Autosave indicator colors */
+#autosaveStatus.saving {
+  color: var(--cp-color-accent);
+}
+#autosaveStatus.saved {
+  color: var(--cp-color-success);
+}
+#autosaveStatus.error {
+  color: var(--cp-color-danger);
+}
+
+/* Loading overlay helper */
+#loadingOverlay .spinner-border {
+  width: 3rem;
+  height: 3rem;
+}

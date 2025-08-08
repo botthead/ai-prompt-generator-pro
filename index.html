@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>eBook Co-Pilot • Planejador Estratégico</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- Material Symbols (Outlined) -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="/workspace/css/styles.css" />
+  </head>
+  <body>
+    <!-- Header / Navbar -->
+    <header class="navbar navbar-expand-lg border-bottom bg-body" id="appHeader">
+      <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#" id="brandLink">
+          <span class="material-symbols-outlined">menu_book</span>
+          <span class="fw-semibold">eBook Co-Pilot</span>
+          <span class="text-secondary small d-none d-md-inline">IA como consultor, não como escritor</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <button id="btnImport" class="btn btn-link nav-link d-flex align-items-center gap-1" type="button">
+                <span class="material-symbols-outlined">upload_file</span> Importar
+              </button>
+              <input id="importFileInput" type="file" accept="application/json" class="d-none" />
+            </li>
+
+            <li class="nav-item dropdown">
+              <button class="btn btn-link nav-link dropdown-toggle d-flex align-items-center gap-1" id="exportDropdown" data-bs-toggle="dropdown" aria-expanded="false" type="button">
+                <span class="material-symbols-outlined">download</span> Exportar
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="exportDropdown">
+                <li><button class="dropdown-item" id="btnExportJSON" type="button">Exportar como JSON</button></li>
+                <li><button class="dropdown-item" id="btnExportMarkdown" type="button">Exportar como Markdown</button></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <button id="btnManualSave" class="btn btn-link nav-link d-flex align-items-center gap-1" type="button">
+                <span class="material-symbols-outlined">save</span> Salvar Manualmente
+              </button>
+            </li>
+
+            <li class="nav-item">
+              <button id="btnClearPlan" class="btn btn-link nav-link text-danger d-flex align-items-center gap-1" type="button">
+                <span class="material-symbols-outlined">delete_forever</span> Limpar Plano
+              </button>
+            </li>
+
+            <li class="nav-item">
+              <button id="btnHelp" class="btn btn-link nav-link d-flex align-items-center gap-1" type="button" data-bs-toggle="modal" data-bs-target="#helpCenterModal">
+                <span class="material-symbols-outlined">help</span> Ajuda
+              </button>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-3">
+            <div class="input-group input-group-sm" style="max-width: 360px;" title="Informe sua chave da API Gemini (armazenada localmente)">
+              <span class="input-group-text material-symbols-outlined">vpn_key</span>
+              <input type="password" id="geminiApiKeyInput" class="form-control" placeholder="Google Gemini API Key" aria-label="Google Gemini API Key" />
+              <button class="btn btn-outline-secondary" id="btnSaveApiKey" type="button">Salvar</button>
+            </div>
+            <span id="autosaveStatus" class="text-secondary small">Auto-save: inativo</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Landing Page -->
+      <section id="landingPage" class="container py-5">
+        <div class="row align-items-center">
+          <div class="col-lg-7">
+            <h1 class="display-5 fw-semibold mb-3">Planeje seu eBook com confiança</h1>
+            <p class="lead mb-4">O eBook Co-Pilot é um planejador estratégico que ajuda você a validar ideias, entender sua audiência, mapear concorrentes e construir um plano de lançamento sólido. IA como consultora — você no controle.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-primary btn-lg" id="btnStartNow">
+                <span class="material-symbols-outlined align-middle me-1">play_arrow</span>
+                Começar Agora
+              </button>
+              <button class="btn btn-outline-secondary btn-lg" data-bs-toggle="modal" data-bs-target="#disclaimerModal">
+                <span class="material-symbols-outlined align-middle me-1">info</span>
+                Ler Disclaimer
+              </button>
+            </div>
+            <div class="mt-4 text-body-secondary small">
+              <span class="material-symbols-outlined align-middle me-1">shield_lock</span>
+              Tudo é salvo apenas no seu navegador. Nada é enviado para nossos servidores.
+            </div>
+          </div>
+          <div class="col-lg-5 mt-4 mt-lg-0">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title">Filosofia do Produto</h5>
+                <p class="card-text mb-0">Esta ferramenta não escreve por você. Ela te orienta a tomar decisões inteligentes antes de escrever seu eBook. Pense nela como sua consultora estratégica.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- App Container (hidden by default) -->
+      <section id="appContainer" class="container py-4" style="display: none;">
+        <div class="row">
+          <div class="col-12">
+            <ul class="nav nav-tabs" id="plannerTabs" role="tablist"></ul>
+            <div class="tab-content border border-top-0 p-3 rounded-bottom" id="plannerTabContent"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating AI Toolkit Menu -->
+    <div id="aiToolkitMenu" class="card shadow position-absolute" style="display:none; z-index: 1080; min-width: 240px;"></div>
+
+    <!-- AI Assistance Modal -->
+    <div class="modal modal-lg fade" id="aiAssistanceModal" tabindex="-1" aria-labelledby="aiAssistanceModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-fullscreen-md-down">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title d-flex align-items-center gap-2" id="aiAssistanceModalLabel">
+              <span class="material-symbols-outlined">psychology</span>
+              Assistente de IA
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Resultado</label>
+              <div id="aiResult" class="prose"></div>
+            </div>
+          </div>
+          <div class="modal-footer d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-secondary" id="btnAiRetry">
+              <span class="material-symbols-outlined align-middle me-1">refresh</span> Refazer
+            </button>
+            <button type="button" class="btn btn-outline-secondary" id="btnAiShorter">
+              <span class="material-symbols-outlined align-middle me-1">compress</span> Mais Curto
+            </button>
+            <button type="button" class="btn btn-outline-secondary" id="btnAiLonger">
+              <span class="material-symbols-outlined align-middle me-1">expand</span> Mais Detalhado
+            </button>
+            <div class="ms-auto"></div>
+            <button type="button" class="btn btn-primary" id="btnApplySuggestion">
+              <span class="material-symbols-outlined align-middle me-1">check_circle</span> Aplicar no Campo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help Center Modal -->
+    <div class="modal fade" id="helpCenterModal" tabindex="-1" aria-labelledby="helpCenterLabel" aria-hidden="true">
+      <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title d-flex align-items-center gap-2" id="helpCenterLabel">
+              <span class="material-symbols-outlined">help_center</span>
+              Central de Ajuda
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="container">
+              <div class="row">
+                <div class="col-lg-8">
+                  <h6>O que é o eBook Co-Pilot?</h6>
+                  <p>Uma SPA client-side para planejar estrategicamente seu eBook. Nenhum dado é enviado a servidores próprios. Use sua chave da API Gemini e, opcionalmente, um proxy CORS para consultas de mercado com SerpApi.</p>
+
+                  <h6>Como funciona o auto-save?</h6>
+                  <p>A cada alteração, salvamos após 5 segundos de inatividade. Você pode salvar manualmente a qualquer momento.</p>
+
+                  <h6>Proxy CORS para SerpApi</h6>
+                  <p>
+                    Para proteger sua chave, as chamadas à SerpApi devem passar por um <em>proxy CORS</em>. Configure a constante <code>SERPAPI_PROXY_URL</code> no código (arquivo <code>js/app.js</code>) para apontar para seu proxy.
+                    O proxy deve aceitar parâmetros de consulta (por ex. <code>?engine=google&q=...</code>) e encaminhar a requisição à SerpApi do lado do servidor, injetando sua chave com segurança. A aplicação não envia sua chave diretamente.
+                  </p>
+                  <p>
+                    Exemplo de implementação de proxy (Node/Express):
+                  </p>
+                  <pre class="bg-body-tertiary p-3 rounded small"><code>app.get('/serpapi', async (req, res) =&gt; {
+  const serpApiKey = process.env.SERPAPI_KEY;
+  const url = new URL('https://serpapi.com/search');
+  Object.entries(req.query).forEach(([k, v]) =&gt; url.searchParams.set(k, v));
+  url.searchParams.set('api_key', serpApiKey);
+  const r = await fetch(url, { headers: { 'User-Agent': 'proxy' }});
+  res.status(r.status).json(await r.json());
+});</code></pre>
+
+                  <h6>Privacidade</h6>
+                  <p>Todos os dados do seu plano ficam no <code>localStorage</code> do seu navegador. Você pode exportar e importar planos (JSON) a qualquer momento.</p>
+                </div>
+                <div class="col-lg-4">
+                  <div class="border rounded p-3 bg-body-tertiary">
+                    <h6>Atalhos Rápidos</h6>
+                    <ul class="small">
+                      <li><strong>Importar</strong>: Carrega um JSON salvo do plano.</li>
+                      <li><strong>Exportar</strong>: Baixa JSON ou Markdown do plano atual.</li>
+                      <li><strong>Salvar</strong>: Força um salvamento imediato.</li>
+                      <li><strong>Limpar</strong>: Reinicia o plano (com confirmação).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Disclaimer Modal -->
+    <div class="modal fade" id="disclaimerModal" tabindex="-1" aria-labelledby="disclaimerLabel" aria-hidden="true">
+      <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title d-flex align-items-center gap-2" id="disclaimerLabel">
+              <span class="material-symbols-outlined">gavel</span>
+              Aviso Importante
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="container">
+              <div class="row">
+                <div class="col-lg-10">
+                  <p>
+                    O eBook Co-Pilot é um planejador estratégico. Ele <strong>não</strong> escreve seu eBook. A IA age como <em>consultora</em> para validar ideias e melhorar seu planejamento. Você é o autor e responsável pelas decisões e conteúdos finais.
+                  </p>
+                  <p>
+                    Ao continuar, você concorda que os dados podem ser enviados para APIs de terceiros somente quando você aciona funcionalidades específicas (ex: sugestões de IA, pesquisas de mercado via proxy). Sua chave da API é armazenada localmente e você pode removê-la a qualquer momento.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-primary" id="btnAcceptDisclaimer">Aceito e Quero Começar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="position-fixed top-0 start-0 w-100 h-100 d-none" style="z-index: 2000; background: rgba(255,255,255,0.75);">
+      <div class="d-flex h-100 align-items-center justify-content-center">
+        <div class="text-center">
+          <div class="spinner-border text-primary" role="status"></div>
+          <div class="mt-2 small text-secondary">Processando...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vendors (UMD/Globals) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/turndown@7.2.0/dist/turndown.min.js"></script>
+
+    <!-- App (ES Modules) -->
+    <script type="module" src="/workspace/js/app.js"></script>
+  </body>
+</html>
